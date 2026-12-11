@@ -1,0 +1,6 @@
+{
+  "name": "Omegle: Talk to strangers!",
+  "description": "Anonymous one-on-one text and video chat with interest-based stranger matching.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

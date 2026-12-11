@@ -1,0 +1,32 @@
+Build a complete, working, 100% free-tier-compatible anonymous 1-on-1 text chat web application (like Omegle's text mode) using Next.js (App Router) + Tailwind CSS and Supabase Realtime (so it runs completely serverless on free tiers without needing a paid Node.js WebSocket server).
+Core Features & Architecture:
+
+
+Zero-Server Matchmaking (Supabase Presence & Broadcast):
+
+
+Use a global Supabase Realtime Presence channel (lobby) to track waiting users, their unique random session UUID, and optional interest tags.
+
+Automatically pair two waiting users (prioritizing matching interest tags first, falling back to any waiting user) by generating a shared private room ID and broadcasting a match_found event to both clients.
+
+Landing Screen: Clean dark-mode UI with an optional comma-separated "Interests" input box and a "Start Chatting" button.
+
+Live Chat Room (Supabase Broadcast):
+
+
+Once matched, both users subscribe to a private room channel (room:<id>).
+
+Implement instant messaging, live typing indicators ("Stranger is typing..."), and system messages ("Looking for someone you can chat with...", "You're now chatting with a random stranger", "Stranger has disconnected" via Presence leave events).
+
+Controls & UX:
+
+
+"Stop / Next" button with double-click confirmation (Stop -> Really? -> New Chat) to cleanly leave the current room and re-enter the lobby.
+
+Enter key to send, Shift+Enter for new lines, auto-scroll to bottom, and clear visual bubbles distinguishing You vs. Stranger.
+Deliverables:
+
+
+Complete, production-ready frontend code (no placeholders or // TODO comments).
+
+Exact step-by-step instructions to create a free Supabase project, get the NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY, and deploy it for free on Vercel. You can hotlink images from the html

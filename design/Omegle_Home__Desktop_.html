@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omegle: Talk to strangers!</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9f76d46d6dfab18c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'omegle-orange': '#FF7F00',
+        'omegle-blue-light': '#80C0FF',
+        'omegle-blue-mid': '#3399FF',
+        'notice-bg': '#DDEEFF',
+        'notice-border': '#AAC7FF',
+        'card-border': '#CCCCCC',
+        'online-green': '#2E7D32',
+        'on-online-green': '#FFFFFF',
+        'light-primary': '#A43700',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CD4700',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#005CBA',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#5095FE',
+        'light-on-secondary-container': '#002D61',
+        'light-tertiary': '#005AB7',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F2',
+        'light-on-background': '#1E1B16',
+        'light-surface': '#FFF8F2',
+        'light-surface-dim': '#E0D9D0',
+        'light-surface-bright': '#FFF8F2',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2E9',
+        'light-surface-container': '#F4EDE4',
+        'light-surface-container-high': '#EFE7DE',
+        'light-surface-container-highest': '#E9E1D9',
+        'light-on-surface': '#1E1B16',
+        'light-surface-variant': '#FFDBCF',
+        'light-on-surface-variant': '#5A4138',
+        'light-outline': '#8F7066',
+        'light-outline-variant': '#E3BFB2',
+        'dark-primary': '#FFB59A',
+        'dark-on-primary': '#5B1B00',
+        'dark-primary-container': '#F95E14',
+        'dark-on-primary-container': '#370D00',
+        'dark-secondary': '#AAC7FF',
+        'dark-on-secondary': '#002F65',
+        'dark-secondary-container': '#0066CC',
+        'dark-on-secondary-container': '#DFE8FF',
+        'dark-tertiary': '#ABC7FF',
+        'dark-on-tertiary': '#002F66',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#16130E',
+        'dark-on-background': '#E9E1D9',
+        'dark-surface': '#16130E',
+        'dark-surface-dim': '#16130E',
+        'dark-surface-bright': '#3C3933',
+        'dark-surface-container-lowest': '#100E09',
+        'dark-surface-container-low': '#1E1B16',
+        'dark-surface-container': '#221F1A',
+        'dark-surface-container-high': '#2D2A24',
+        'dark-surface-container-highest': '#38342E',
+        'dark-on-surface': '#E9E1D9',
+        'dark-surface-variant': '#5A4138',
+        'dark-on-surface-variant': '#E3BFB2',
+        'dark-outline': '#AA8A7E',
+        'dark-outline-variant': '#5A4138',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+        'surface-exit': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body">
+  <div class="min-h-screen flex flex-col justify-between">
+
+    <!-- Top Classic Omegle Header -->
+    <header class="w-full bg-light-surface-container-lowest border-b border-card-border">
+      <div class="max-w-5xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <!-- Classic Omegle Wordmark + Icon -->
+          <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary rounded-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary-container text-light-on-primary-container">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">forum</span>
+            </span>
+            <span data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-primary-container tracking-tight">omegle</span>
+          </a>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface-variant pl-gutter-sm border-l border-card-border">
+            Talk to strangers!
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-card-border">
+            <span class="w-2 h-2 rounded-full bg-online-green" aria-hidden="true"></span>
+            <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface tabular-nums">42,819+ online now</span>
+          </div>
+          <nav aria-label="Header utilities" class="flex items-center gap-gutter-md">
+            <a href="#college-chat" class="font-label text-label-md text-light-secondary hover:underline">
+              <span data-design-text-token="label-md">College chat</span>
+            </a>
+            <a href="#guidelines" class="font-label text-label-md text-light-secondary hover:underline">
+              <span data-design-text-token="label-md">Feedback</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Centered Card -->
+    <main class="flex-1 w-full px-gutter-xl py-gutter-xl flex flex-col items-center">
+      <div class="w-full max-w-3xl bg-light-surface-container-lowest border border-card-border rounded-lg shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Classic Mobile Web Notice Banner -->
+        <!-- COMPONENT: banner-info -->
+        <div role="region" aria-label="Mobile web information" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="flex items-start gap-gutter-md w-full px-gutter-lg py-gutter-md rounded-sm bg-notice-bg text-light-on-secondary-container border border-notice-border">
+          <span class="material-symbols-outlined text-headline-md text-light-secondary shrink-0 mt-0.5" aria-hidden="true">devices</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Works right in your browser</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md">
+              You don&#39;t need an app to use Omegle on your phone or tablet! The web site works great on mobile.
+            </p>
+          </div>
+        </div>
+
+        <!-- Intro & Safety Copy -->
+        <section class="flex flex-col gap-gutter-md">
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            <strong>Omegle (oh·meg·ull)</strong> is a great way to meet new friends. When you use Omegle, you are paired randomly with another person to talk one-on-one. If you prefer, you can add your interests and you&#39;ll be randomly paired with someone who selected some of the same interests.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            To help you stay safe, chats are anonymous unless you tell someone who you are (not recommended!), and you can stop a chat at any time. See our
+            <a href="#terms" class="text-light-secondary underline hover:text-light-tertiary">Terms of Service</a> and
+            <a href="#privacy" class="text-light-secondary underline hover:text-light-tertiary">Privacy Policy</a>
+            for more info. Omegle video chat is moderated, but no moderation is perfect. Users are solely responsible for their behavior while using Omegle.
+          </p>
+        </section>
+
+        <!-- Monitored Video / 18+ Banner -->
+        <!-- COMPONENT: banner-with-action -->
+        <div id="guidelines" role="region" aria-label="Safety and age notice" data-component-id="banner-with-action" data-component-type="banner" data-component-variant="with-action" class="flex items-center justify-between gap-gutter-md w-full px-gutter-lg py-gutter-md rounded-sm bg-light-surface-container-low text-light-on-surface border border-card-border">
+          <div class="flex items-start gap-gutter-md">
+            <span class="material-symbols-outlined text-headline-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">shield</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md">Video is monitored. Keep it clean</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                YOU MUST BE 18 OR OLDER TO USE OMEGLE. Leave Omegle immediately if you are under 18.
+              </p>
+            </div>
+          </div>
+          <a href="#terms" class="shrink-0 px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-secondary border border-card-border hover:bg-notice-bg font-label text-label-md">
+            <span data-design-text-token="label-md">Guidelines</span>
+          </a>
+        </div>
+
+        <!-- Primary Action Grid: Interests (Left) + Start Chatting (Right) -->
+        <section aria-label="Start chatting" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pt-gutter-sm border-t border-card-border items-start">
+
+          <!-- Left Column: Interests -->
+          <div class="col-span-1 md:col-span-6 flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                What do you wanna talk about?
+              </h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Add interests to match with people who share them, or leave blank for random pairing.
+              </p>
+            </div>
+
+            <!-- Interactive Interest Input Box -->
+            <div class="flex flex-col gap-gutter-sm p-gutter-md rounded-sm bg-light-surface-container-lowest border border-card-border focus-within:border-light-secondary focus-within:ring-1 focus-within:ring-light-secondary">
+              <div id="interest-tags" class="flex flex-wrap items-center gap-gutter-xs">
+                <!-- COMPONENT: chip-input -->
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-notice-bg text-light-on-secondary-container border border-notice-border">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">music</span>
+                  <button type="button" onclick="removeInterest(this)" aria-label="Remove music" class="inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-lowest p-0.5 text-light-on-secondary-container cursor-pointer">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                  </button>
+                </span>
+
+                <!-- COMPONENT: chip-input -->
+                <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-notice-bg text-light-on-secondary-container border border-notice-border">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">gaming</span>
+                  <button type="button" onclick="removeInterest(this)" aria-label="Remove gaming" class="inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-lowest p-0.5 text-light-on-secondary-container cursor-pointer">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                  </button>
+                </span>
+              </div>
+
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Add your interests</span>
+                <input id="interest-input" type="text" placeholder="Add your interests (press Enter)" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant border border-card-border focus:border-light-secondary focus:ring-1 focus:ring-light-secondary text-body-md font-body">
+              </label>
+            </div>
+
+            <!-- Suggested Interests -->
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Try:</span>
+              <!-- COMPONENT: chip-action -->
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="addInterest(&#39;movies&#39;)" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-card-border hover:bg-notice-bg hover:border-notice-border transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">movies</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="addInterest(&#39;anime&#39;)" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-card-border hover:bg-notice-bg hover:border-notice-border transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">anime</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="addInterest(&#39;coding&#39;)" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface border border-card-border hover:bg-notice-bg hover:border-notice-border transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">coding</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Start Chatting Modes -->
+          <div class="col-span-1 md:col-span-6 flex flex-col items-center gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container-low border border-card-border">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+              Start chatting:
+            </h2>
+
+            <div class="flex items-center justify-center gap-gutter-md w-full">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openConfirmModal(&#39;Text&#39;)" class="flex-1 inline-flex items-center justify-center px-gutter-xl py-gutter-md rounded-md bg-gradient-to-b from-light-tertiary to-light-secondary text-light-on-secondary border border-light-secondary shadow-sm hover:brightness-105 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Text</span>
+              </button>
+
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">or</span>
+
+              <!-- COMPONENT: button-with-icon -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openConfirmModal(&#39;Video&#39;)" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-gradient-to-b from-light-tertiary to-light-secondary text-light-on-secondary border border-light-secondary shadow-sm hover:brightness-105 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">videocam</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Video</span>
+              </button>
+            </div>
+
+            <div id="college-chat" class="w-full pt-gutter-sm border-t border-card-border flex flex-col items-center gap-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openConfirmModal(&#39;College student&#39;)" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-secondary border border-card-border hover:bg-notice-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-md" class="font-label text-label-md">College student chat</span>
+              </button>
+
+              <a href="#unmoderated" onclick="openConfirmModal(&#39;Unmoderated&#39;); return false;" class="font-body text-body-sm text-light-secondary underline hover:text-light-tertiary">
+                <span data-design-text-token="body-sm">Unmoderated section (18+ only)</span>
+              </a>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Classic Minimal Footer -->
+    <footer class="w-full py-gutter-lg px-gutter-xl border-t border-card-border bg-light-surface-container-low">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          © Omegle · Talk to strangers!
+        </p>
+        <div class="flex items-center gap-gutter-lg">
+          <a id="terms" href="#terms" class="font-body text-body-sm text-light-secondary hover:underline">
+            <span data-design-text-token="body-sm">Terms of Service</span>
+          </a>
+          <a id="privacy" href="#privacy" class="font-body text-body-sm text-light-secondary hover:underline">
+            <span data-design-text-token="body-sm">Privacy Policy</span>
+          </a>
+          <a href="#guidelines" class="font-body text-body-sm text-light-secondary hover:underline">
+            <span data-design-text-token="body-sm">Community Guidelines</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Age & Terms Confirmation Dialog -->
+  <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-md bg-light-surface-container-lowest border border-card-border rounded-lg p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+          Start <span id="modal-mode">Text</span> Chat
+        </h3>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="closeConfirmModal()" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-card-border hover:bg-light-surface-container-low cursor-pointer">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+        By clicking Confirm &amp; Continue, you confirm that you are 18+ (or 13+ with parental permission) and agree to the Omegle Terms of Service and Community Guidelines.
+      </p>
+      <div class="flex items-center justify-end gap-gutter-md pt-gutter-sm">
+        <button type="button" onclick="closeConfirmModal()" class="px-gutter-lg py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-card-border hover:bg-light-surface-container-low font-label text-label-md cursor-pointer">
+          <span data-design-text-token="label-md">Cancel</span>
+        </button>
+        <button type="button" onclick="closeConfirmModal()" class="px-gutter-xl py-gutter-sm rounded-md bg-gradient-to-b from-light-tertiary to-light-secondary text-light-on-secondary border border-light-secondary font-label text-label-md cursor-pointer">
+          <span data-design-text-token="label-md">Confirm &amp; Continue</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const interestInput = document.getElementById('interest-input');
+    const interestTags = document.getElementById('interest-tags');
+
+    function addInterest(rawValue) {
+      const val = rawValue.trim().toLowerCase();
+      if (!val) return;
+      const chip = document.createElement('span');
+      chip.setAttribute('data-component-id', 'chip-input');
+      chip.setAttribute('data-component-type', 'chip');
+      chip.setAttribute('data-component-variant', 'input');
+      chip.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-notice-bg text-light-on-secondary-container border border-notice-border';
+
+      const label = document.createElement('span');
+      label.setAttribute('data-design-text-token', 'label-md');
+      label.className = 'font-label text-label-md';
+      label.textContent = val;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Remove ' + val);
+      btn.className = 'inline-flex items-center justify-center rounded-full hover:bg-light-surface-container-lowest p-0.5 text-light-on-secondary-container cursor-pointer';
+      btn.onclick = function() { removeInterest(btn); };
+      btn.innerHTML = '<span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>';
+
+      chip.appendChild(label);
+      chip.appendChild(btn);
+      interestTags.appendChild(chip);
+    }
+
+    function removeInterest(btn) {
+      const chip = btn.closest('[data-component-type="chip"]');
+      if (chip) chip.remove();
+    }
+
+    interestInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        addInterest(interestInput.value.replace(',', ''));
+        interestInput.value = '';
+      }
+    });
+
+    function openConfirmModal(mode) {
+      document.getElementById('modal-mode').textContent = mode;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>
